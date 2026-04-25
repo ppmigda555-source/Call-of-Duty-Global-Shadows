@@ -1,0 +1,129 @@
+:root {
+  color-scheme: dark;
+  --bg: #08100d;
+  --panel: #102016;
+  --tile: #1f3a29;
+  --wall: #294f38;
+  --water: #0f2e4d;
+  --intel: #d2a700;
+  --exit: #2f7f5f;
+  --guard: #7b1e1e;
+  --player: #eaeaea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #163022, var(--bg));
+  color: #f4f6f5;
+}
+
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hud,
+.board-wrap {
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid #2f4d3a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#message {
+  min-height: 2.4rem;
+  font-weight: 600;
+  color: #dbe8de;
+}
+
+button {
+  border: 1px solid #4f795f;
+  background: #20412f;
+  color: #f4f6f5;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2a5a42;
+}
+
+.board {
+  --cols: 16;
+  --rows: 12;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(20px, 40px));
+  grid-template-rows: repeat(var(--rows), minmax(20px, 40px));
+  gap: 2px;
+}
+
+.tile {
+  border-radius: 3px;
+  background: var(--tile);
+}
+
+.tile.wall {
+  background: var(--wall);
+}
+
+.tile.water {
+  background: linear-gradient(135deg, #0d446f, var(--water));
+}
+
+.tile.intel {
+  background: radial-gradient(circle, #f8cc2f 30%, var(--intel));
+}
+
+.tile.exit {
+  background: linear-gradient(125deg, #38a57a, var(--exit));
+}
+
+.tile.guard {
+  background: radial-gradient(circle, #c64d4d 22%, var(--guard));
+}
+
+.tile.player {
+  background: radial-gradient(circle, white 22%, var(--player));
+}
+
+.legend {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+  vertical-align: text-bottom;
+}
+
+.legend.player { background: var(--player); }
+.legend.wall { background: var(--wall); }
+.legend.water { background: var(--water); }
+.legend.intel { background: var(--intel); }
+.legend.exit { background: var(--exit); }
+.legend.guard { background: var(--guard); }
+
+@media (max-width: 900px) {
+  .game-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    justify-content: center;
+  }
+}

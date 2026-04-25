@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call of Duty: Global Shadows - Mekong Shadows</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <h1>Mission 2: Mekong Shadows</h1>
+      <p><strong>Location:</strong> Vietnam</p>
+      <p>
+        Infiltrate the river outpost, gather intel, and exfiltrate without being
+        detected.
+      </p>
+      <div class="status-grid">
+        <p>Intel Collected: <span id="intel-count">0</span>/3</p>
+        <p>Alert Level: <span id="alert-level">0</span></p>
+      </div>
+      <p id="message" aria-live="polite">Use arrow keys or WASD to move.</p>
+      <button id="restart" type="button">Restart Mission</button>
+      <details>
+        <summary>Legend</summary>
+        <ul>
+          <li><span class="legend player"></span> Operator</li>
+          <li><span class="legend wall"></span> Jungle Wall</li>
+          <li><span class="legend water"></span> River (blocked)</li>
+          <li><span class="legend intel"></span> Intel Cache</li>
+          <li><span class="legend exit"></span> Extraction Point</li>
+          <li><span class="legend guard"></span> Guard Patrol</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="board-wrap" aria-label="Mission map">
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
